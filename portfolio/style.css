@@ -367,7 +367,7 @@ button, input, textarea { font: inherit; }
 .progress { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
 .progress i { display: block; width: 0%; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--blue)); box-shadow: 0 0 18px var(--cyan); transition: width 1.2s ease; }
 
-.projects-grid { grid-template-columns: repeat(2, 1fr); }
+.projects-grid { grid-template-columns: repeat(3, 1fr); }
 .project-card { display: grid; grid-template-rows: 230px auto; transition: transform 0.25s; }
 .project-card img { width: 100%; height: 100%; object-fit: cover; }
 .project-content { padding: 22px; }
@@ -477,7 +477,8 @@ button, input, textarea { font: inherit; }
     backdrop-filter: blur(16px);
   }
   .nav-links.open { display: flex; }
-  .hero-content, .about-grid, .projects-grid, .github-layout, .contact-grid { grid-template-columns: 1fr; }
+  .hero-content, .about-grid, .github-layout, .contact-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: repeat(2, 1fr); }
   .card-grid { grid-template-columns: repeat(2, 1fr); }
   .hero-dashboard { min-height: auto; }
 }
@@ -488,6 +489,7 @@ button, input, textarea { font: inherit; }
   .hero-actions { flex-direction: column; }
   .btn { width: 100%; }
   .card-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
   .github-stats, .counter-row { grid-template-columns: 1fr; }
   .contribution-grid { grid-template-columns: repeat(13, 1fr); }
   .project-card { grid-template-rows: 180px auto; }
