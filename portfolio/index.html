@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SATYAM ANMOL - IT Operations and Security Executive portfolio for cybersecurity, automation, Linux, networking, and technical support.">
+  <title>SATYAM ANMOL | Futuristic IT Operations Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="loader" id="loader" aria-label="Loading portfolio">
+    <div class="loader-panel">
+      <div class="loader-mark">PROFILE INDIA</div>
+      <div class="boot-lines" aria-hidden="true">
+        <span>Initializing security protocols...</span>
+        <span>Loading cyber grid interface...</span>
+        <span>Establishing secure portfolio session...</span>
+      </div>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="mouse-glow" id="mouseGlow"></div>
+
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="#home" aria-label="SATYAM ANMOL home">
+        <span class="brand-orbit"></span>
+        <span>
+          <strong>SATYAM</strong>
+          <small>PROFILE INDIA</small>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#github">GitHub</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div id="particles-js" aria-hidden="true"></div>
+      <div class="cyber-grid" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">IT Operations • Cybersecurity • Automation</p>
+          <h1>SATYAM ANMOL</h1>
+          <h2>IT Operations and Security Executive</h2>
+          <p class="typing-line"><span id="typingText"></span><span class="type-caret"></span></p>
+          <p class="hero-location">Hajipur, Bihar, India</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn ghost" href="https://github.com/anmol-programmer" target="_blank" rel="noreferrer">GitHub Profile</a>
+            <a class="btn subtle" href="#contact">Contact Me</a>
+          </div>
+        </div>
+        <aside class="hero-dashboard glass-card reveal tilt-card" data-tilt>
+          <div class="dashboard-top">
+            <span>SECURITY OPS</span>
+            <strong>ACTIVE</strong>
+          </div>
+          <div class="pulse-core">
+            <span></span>
+            <b>99.8%</b>
+            <small>Environment readiness</small>
+          </div>
+          <div class="metric-grid">
+            <div><b>24/7</b><span>Monitoring</span></div>
+            <div><b>12+</b><span>Core skills</span></div>
+            <div><b>2</b><span>Projects</span></div>
+            <div><b>100%</b><span>Focus</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Professional Profile</p>
+        <h2>Reliable IT Operations With Security Awareness</h2>
+        <p>Fresher and junior IT professional focused on system monitoring, protection, troubleshooting, networking support, and automation-driven reliability.</p>
+      </div>
+      <div class="about-grid">
+        <article class="profile-card glass-card reveal tilt-card" data-tilt>
+          <img src="assets/images/profile.jpg" alt="SATYAM ANMOL profile placeholder" loading="lazy">
+          <div>
+            <h3>SATYAM ANMOL</h3>
+            <p>Fast learner, practical problem solver, and challenge-ready IT professional with a strong interest in cybersecurity and real-world support workflows.</p>
+          </div>
+        </article>
+        <div class="about-panel glass-card reveal">
+          <h3>Responsibilities</h3>
+          <ul class="check-list">
+            <li>System monitoring and environment health checks</li>
+            <li>Security protection and incident awareness</li>
+            <li>Technical troubleshooting and user support</li>
+            <li>Network support, diagnostics, and documentation</li>
+          </ul>
+          <div class="counter-row">
+            <div><strong data-count="12">0</strong><span>Skills</span></div>
+            <div><strong data-count="7">0</strong><span>Services</span></div>
+            <div><strong data-count="2">0</strong><span>Projects</span></div>
+          </div>
+        </div>
+        <div class="tech-cloud glass-card reveal">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>C++</span><span>Python</span><span>SQL</span><span>Bash</span><span>Linux Administration</span><span>Networking</span><span>Technical Troubleshooting</span><span>IT Operations</span><span>Cybersecurity Basics</span><span>Ethical Hacking</span><span>Python Automation</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Capability Matrix</p>
+        <h2>Cyber-Ready Technical Skills</h2>
+      </div>
+      <div class="card-grid skills-grid">
+        <article class="skill-card glass-card reveal tilt-card" data-progress="88" data-tilt><span>⚙</span><h3>IT Operations</h3><p>Monitoring, uptime checks, support workflow, and environment stability.</p><div class="progress"><i></i></div></article>
+        <article class="skill-card glass-card reveal tilt-card" data-progress="82" data-tilt><span>◇</span><h3>Cybersecurity</h3><p>Security basics, risk awareness, access hygiene, and protection-first thinking.</p><div class="progress"><i></i></div></article>
+        <article class="skill-card glass-card reveal tilt-card" data-progress="84" data-tilt><span>⌘</span><h3>Linux Administration</h3><p>Shell usage, Bash commands, permissions, services, and diagnostics.</p><div class="progress"><i></i></div></article>
+        <article class="skill-card glass-card reveal tilt-card" data-progress="80" data-tilt><span>↔</span><h3>Networking</h3><p>IP concepts, connectivity checks, network support, and troubleshooting.</p><div class="progress"><i></i></div></article>
+        <article class="skill-card glass-card reveal tilt-card" data-progress="78" data-tilt><span>λ</span><h3>Python Automation</h3><p>Scripts for repetitive tasks, operational helpers, and process speedups.</p><div class="progress"><i></i></div></article>
+        <article class="skill-card glass-card reveal tilt-card" data-progress="76" data-tilt><span>▦</span><h3>SQL Databases</h3><p>SQLite, SQL queries, data storage basics, and application support.</p><div class="progress"><i></i></div></article>
+        <article class="skill-card glass-card reveal tilt-card" data-progress="86" data-tilt><span>?</span><h3>Technical Support</h3><p>Clear diagnosis, user assistance, documentation, and issue resolution.</p><div class="progress"><i></i></div></article>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Selected Work</p>
+        <h2>Projects Built Around Communication and Client Systems</h2>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card glass-card reveal tilt-card" data-tilt>
+          <img src="assets/images/project1.png" alt="Voice Chat Application screenshot placeholder" loading="lazy">
+          <div class="project-content">
+            <p class="eyebrow">Desktop Application</p>
+            <h3>Voice Chat Application</h3>
+            <p>Real-time voice communication with secure socket connection, SQLite3 storage, Tkinter UI, PyAudio, and TTKBootstrap styling.</p>
+            <div class="badges"><span>Python</span><span>Socket</span><span>SQLite3</span><span>Tkinter</span><span>PyAudio</span></div>
+            <a class="btn small" href="https://github.com/anmol-programmer/voice-and-chat-application" target="_blank" rel="noreferrer">View on GitHub</a>
+          </div>
+        </article>
+        <article class="project-card glass-card reveal tilt-card" data-tilt>
+          <img src="assets/images/project2.png" alt="Client Service Platform Website screenshot placeholder" loading="lazy">
+          <div class="project-content">
+            <p class="eyebrow">3D Web Interface</p>
+            <h3>Client Service Platform Website</h3>
+            <p>Logo ordering, website purchasing, UPI payment UI, login/signup flows, admin dashboard UI, and order tracking system.</p>
+            <div class="badges"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>3D UI</span><span>Dashboard</span></div>
+            <a class="btn small ghost" href="#contact">Discuss Project</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Service Stack</p>
+        <h2>Operational Support Areas</h2>
+      </div>
+      <div class="card-grid services-grid">
+        <article class="service-card glass-card reveal"><span>01</span><h3>IT Infrastructure Management</h3><p>System readiness, monitoring, maintenance, and reliability support.</p></article>
+        <article class="service-card glass-card reveal"><span>02</span><h3>Cybersecurity Monitoring</h3><p>Security checks, access awareness, and basic incident observation.</p></article>
+        <article class="service-card glass-card reveal"><span>03</span><h3>Linux System Administration</h3><p>Command-line support, service checks, and system troubleshooting.</p></article>
+        <article class="service-card glass-card reveal"><span>04</span><h3>Network Troubleshooting</h3><p>Connectivity checks, fault isolation, and clear issue documentation.</p></article>
+        <article class="service-card glass-card reveal"><span>05</span><h3>Python Automation</h3><p>Reusable scripts that reduce manual operational effort.</p></article>
+        <article class="service-card glass-card reveal"><span>06</span><h3>SQL Database Management</h3><p>Basic query work, SQLite support, and structured data handling.</p></article>
+        <article class="service-card glass-card reveal"><span>07</span><h3>Technical Support</h3><p>Professional assistance for software, systems, and workflow issues.</p></article>
+      </div>
+    </section>
+
+    <section class="section github" id="github">
+      <div class="section-heading reveal">
+        <p class="eyebrow">GitHub Dashboard</p>
+        <h2>Live-Style Developer Activity</h2>
+      </div>
+      <div class="github-layout">
+        <article class="github-panel glass-card reveal">
+          <div class="github-profile">
+            <div class="avatar">SA</div>
+            <div>
+              <h3>anmol-programmer</h3>
+              <p>PROFILE INDIA • IT Operations and Security</p>
+            </div>
+          </div>
+          <div class="github-stats">
+            <div><b>Featured</b><span>Repository</span></div>
+            <div><b>Python</b><span>Primary language</span></div>
+            <div><b>Secure</b><span>Mindset</span></div>
+          </div>
+          <a class="btn primary" href="https://github.com/anmol-programmer" target="_blank" rel="noreferrer">Follow on GitHub</a>
+        </article>
+        <article class="repo-card glass-card reveal tilt-card" data-tilt>
+          <div class="repo-head">
+            <h3>voice-and-chat-application</h3>
+            <span class="live-dot">LIVE</span>
+          </div>
+          <p>Desktop voice and chat communication application built with Python, sockets, SQLite3, Tkinter, PyAudio, and TTKBootstrap.</p>
+          <div class="repo-meta">
+            <span>★ Stars</span>
+            <span>⑂ Forks</span>
+            <span class="language">Python</span>
+          </div>
+          <a class="btn small" href="https://github.com/anmol-programmer/voice-and-chat-application" target="_blank" rel="noreferrer">View on GitHub</a>
+        </article>
+        <div class="contribution-card glass-card reveal">
+          <h3>Contribution Signal</h3>
+          <div class="contribution-grid" id="contributionGrid" aria-label="Animated contribution grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section terminal-section">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Monitoring Console</p>
+        <h2>Security Status Terminal</h2>
+      </div>
+      <div class="terminal glass-card reveal">
+        <div class="terminal-bar"><span></span><span></span><span></span><strong>profile-india-secops</strong></div>
+        <pre id="terminalOutput" aria-live="polite"></pre>
+      </div>
+    </section>
+
+    <section class="section testimonials" id="testimonials">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Recruiter Feedback</p>
+        <h2>Professional Signal</h2>
+      </div>
+      <div class="testimonial-shell glass-card reveal">
+        <div class="testimonial-track" id="testimonialTrack">
+          <article><p>"Shows a strong foundation in IT operations with clear cybersecurity interest and practical support thinking."</p><strong>Recruiter Feedback</strong></article>
+          <article><p>"Good combination of automation mindset, troubleshooting ability, and modern frontend presentation."</p><strong>Technical Reviewer</strong></article>
+          <article><p>"Portfolio communicates reliability, learning speed, and readiness for junior IT responsibilities."</p><strong>Hiring Panel</strong></article>
+        </div>
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Secure Contact</p>
+        <h2>Let’s Build Reliable Tech Environments</h2>
+      </div>
+      <div class="contact-grid">
+        <aside class="contact-info glass-card reveal">
+          <h3>Contact Information</h3>
+          <a href="mailto:anmolsatyam6@gmail.com">anmolsatyam6@gmail.com</a>
+          <a href="https://wa.me/916200000000" target="_blank" rel="noreferrer">WhatsApp</a>
+          <a href="https://github.com/anmol-programmer" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="#" aria-label="LinkedIn placeholder">LinkedIn Placeholder</a>
+          <div class="social-row">
+            <span>GH</span><span>IN</span><span>WA</span><span>EM</span>
+          </div>
+        </aside>
+        <form class="contact-form glass-card reveal" id="contactForm" novalidate>
+          <label>Name<input type="text" name="name" placeholder="Your name" required minlength="2"></label>
+          <label>Email<input type="email" name="email" placeholder="your@email.com" required></label>
+          <label>Message<textarea name="message" placeholder="Tell me about the opportunity or project" required minlength="10"></textarea></label>
+          <button class="btn primary" type="submit">Send Message</button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <a class="whatsapp-float" href="https://wa.me/916200000000" target="_blank" rel="noreferrer" aria-label="Open WhatsApp chat">WA</a>
+
+  <footer class="site-footer">
+    <div class="footer-line"></div>
+    <div>
+      <h2>SATYAM ANMOL</h2>
+      <p>IT Operations and Security Executive • PROFILE INDIA</p>
+    </div>
+    <nav aria-label="Footer links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#github">GitHub</a>
+      <a href="mailto:anmolsatyam6@gmail.com">Email</a>
+    </nav>
+    <p>© 2026 SATYAM ANMOL. Built as a static HTML, CSS, and JavaScript portfolio.</p>
+  </footer>
+
+  <script src="js/three.min.js"></script>
+  <script src="js/gsap.min.js"></script>
+  <script src="js/particles.min.js"></script>
+  <script src="js/vanilla-tilt.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
