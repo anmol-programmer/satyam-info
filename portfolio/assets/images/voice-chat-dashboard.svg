@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Voice and Chat Application server dashboard preview</title>
+  <desc id="desc">A VS Code workspace background with a dark server dashboard window for a multi-user voice and chat communication system.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="0.52" stop-color="#18181b"/>
+      <stop offset="1" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#202326"/>
+      <stop offset="1" stop-color="#2e3134"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="34" fill="#181818"/>
+  <text x="42" y="23" fill="#9ca3af" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13">File</text>
+  <text x="84" y="23" fill="#9ca3af" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13">Edit</text>
+  <text x="132" y="23" fill="#9ca3af" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13">Selection</text>
+  <text x="216" y="23" fill="#9ca3af" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13">View</text>
+  <text x="262" y="23" fill="#9ca3af" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13">Run</text>
+  <rect x="0" y="34" width="56" height="686" fill="#151515"/>
+  <rect x="56" y="34" width="270" height="686" fill="#1e1e1e"/>
+  <text x="82" y="74" fill="#cbd5e1" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">VOICE AND CHAT APPLICATION</text>
+  <g fill="#9ca3af" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15">
+    <text x="86" y="106">assets</text>
+    <text x="86" y="134">client</text>
+    <text x="86" y="162">core</text>
+    <text x="86" y="190">database</text>
+    <text x="86" y="218">gui</text>
+    <text x="86" y="246">server</text>
+    <text x="86" y="274">tests</text>
+    <text x="86" y="302">voice</text>
+    <text x="86" y="336" fill="#e5e7eb">main.py</text>
+    <text x="86" y="364">README.md</text>
+    <text x="86" y="392">requirements.txt</text>
+  </g>
+  <rect x="326" y="34" width="874" height="686" fill="#111111"/>
+  <rect x="348" y="58" width="120" height="38" fill="#1f2937"/>
+  <text x="374" y="82" fill="#93c5fd" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16">main.py</text>
+  <text x="388" y="132" fill="#c084fc" font-family="Consolas, monospace" font-size="18">from</text>
+  <text x="440" y="132" fill="#e5e7eb" font-family="Consolas, monospace" font-size="18"> gui.dashboard_gui </text>
+  <text x="626" y="132" fill="#c084fc" font-family="Consolas, monospace" font-size="18">import</text>
+  <text x="700" y="132" fill="#e5e7eb" font-family="Consolas, monospace" font-size="18"> run_dashboard</text>
+  <g filter="url(#shadow)">
+    <rect x="205" y="126" width="760" height="480" rx="9" fill="#f3f4f6"/>
+    <rect x="205" y="154" width="760" height="452" rx="0" fill="#212121"/>
+    <text x="230" y="181" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">Secure</text>
+    <text x="230" y="209" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">Multi-User Voice</text>
+    <text x="230" y="237" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">and Chat</text>
+    <text x="230" y="265" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">Communication</text>
+    <text x="230" y="293" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">System</text>
+    <g fill="#315f91">
+      <rect x="230" y="318" width="146" height="27"/>
+      <rect x="230" y="352" width="146" height="27"/>
+      <rect x="230" y="386" width="146" height="27"/>
+      <rect x="230" y="420" width="146" height="27"/>
+      <rect x="230" y="502" width="146" height="27"/>
+      <rect x="230" y="536" width="146" height="27"/>
+    </g>
+    <g fill="#e5e7eb" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle">
+      <text x="303" y="336">Start All Servers</text>
+      <text x="303" y="370">Stop All Servers</text>
+      <text x="303" y="404">Open Host Chat Client</text>
+      <text x="303" y="438">Refresh</text>
+      <text x="303" y="520">Broadcast Announcement</text>
+      <text x="303" y="554">Clear Logs</text>
+    </g>
+    <line x1="390" y1="156" x2="390" y2="590" stroke="#545454" stroke-width="2"/>
+    <g fill="#222" stroke="#4a4a4a">
+      <rect x="404" y="171" width="186" height="68"/>
+      <rect x="596" y="171" width="186" height="68"/>
+      <rect x="788" y="171" width="160" height="68"/>
+      <rect x="404" y="270" width="112" height="335"/>
+      <rect x="526" y="270" width="422" height="335"/>
+    </g>
+    <g fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif">
+      <text x="408" y="168" font-size="14">Online Users</text>
+      <text x="600" y="168" font-size="14">Voice Clients</text>
+      <text x="792" y="168" font-size="14">Voice Packets</text>
+      <text x="497" y="222" font-size="31" font-weight="800" text-anchor="middle">0</text>
+      <text x="689" y="222" font-size="31" font-weight="800" text-anchor="middle">0</text>
+      <text x="868" y="222" font-size="31" font-weight="800" text-anchor="middle">0</text>
+      <text x="404" y="262" font-size="14">Online Users</text>
+      <text x="526" y="262" font-size="14">Server Logs</text>
+      <text x="230" y="481" font-size="14">Admin Controls</text>
+    </g>
+  </g>
+</svg>
