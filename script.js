@@ -82,7 +82,7 @@
 
   function setupTyping() {
     const target = $("#typingText");
-    const text = "Building reliable, secure, and efficient tech environments.";
+    const text = "Operating secure systems, automated workflows, and cyber-ready digital infrastructure.";
     let index = 0;
     function type() {
       target.textContent = text.slice(0, index);
@@ -273,6 +273,22 @@
     });
   }
 
+  function setupMatrixRain() {
+    const layer = $("#matrixRain");
+    if (!layer || prefersReducedMotion) return;
+    const fragments = ["AUTH", "root", "0xA7", "SCAN", "PING", "SSH", "TLS", "AI", "NET", "sudo", "AES", "OPS", "1011", "SEC"];
+    const amount = isSmallScreen ? 18 : 42;
+    for (let i = 0; i < amount; i += 1) {
+      const node = document.createElement("span");
+      node.textContent = Array.from({ length: 5 + Math.floor(Math.random() * 6) }, () => fragments[Math.floor(Math.random() * fragments.length)]).join(" ");
+      node.style.left = `${Math.random() * 100}%`;
+      node.style.animationDuration = `${7 + Math.random() * 10}s`;
+      node.style.animationDelay = `${Math.random() * -12}s`;
+      node.style.opacity = String(0.24 + Math.random() * 0.56);
+      layer.appendChild(node);
+    }
+  }
+
   function setupHero3D() {
     const canvas = $("#heroCanvas");
     if (!canvas) return;
@@ -286,47 +302,138 @@
 
   function setupThreeScene(canvas) {
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    scene.fog = new THREE.FogExp2(0x02050d, 0.045);
+    const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 1000);
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
     renderer.setSize(window.innerWidth, window.innerHeight);
-    camera.position.z = 9;
+    camera.position.set(0, 1.1, 10.5);
 
-    const group = new THREE.Group();
-    scene.add(group);
+    const world = new THREE.Group();
+    const coreGroup = new THREE.Group();
+    const orbitGroup = new THREE.Group();
+    const cubeGroup = new THREE.Group();
+    scene.add(world);
+    world.add(coreGroup, orbitGroup, cubeGroup);
 
     const cyan = new THREE.Color("#00f5ff");
     const blue = new THREE.Color("#00c3ff");
-    const sphere = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(2.1, 3),
+    const violet = new THREE.Color("#8a5cff");
+    const mint = new THREE.Color("#00ffb3");
+
+    const ambient = new THREE.AmbientLight(0x88ccff, 0.5);
+    const key = new THREE.PointLight(0x00f5ff, 2.2, 22);
+    key.position.set(-3, 4, 5);
+    const rim = new THREE.PointLight(0x8a5cff, 1.8, 20);
+    rim.position.set(5, -1, 3);
+    scene.add(ambient, key, rim);
+
+    const core = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.45, 3),
+      new THREE.MeshPhysicalMaterial({
+        color: 0x071827,
+        emissive: 0x00c3ff,
+        emissiveIntensity: 0.55,
+        metalness: 0.1,
+        roughness: 0.18,
+        transparent: true,
+        opacity: 0.88,
+        transmission: 0.18,
+        clearcoat: 1
+      })
+    );
+    coreGroup.add(core);
+
+    const coreWire = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.68, 2),
       new THREE.MeshBasicMaterial({ color: cyan, wireframe: true, transparent: true, opacity: 0.45 })
     );
-    group.add(sphere);
+    coreGroup.add(coreWire);
 
-    for (let i = 0; i < 4; i += 1) {
+    for (let i = 0; i < 7; i += 1) {
       const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(2.8 + i * 0.34, 0.012, 16, 140),
-        new THREE.MeshBasicMaterial({ color: i % 2 ? blue : cyan, transparent: true, opacity: 0.42 })
+        new THREE.TorusGeometry(2.2 + i * 0.34, 0.012 + i * 0.002, 16, 180),
+        new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? violet : (i % 2 ? blue : cyan), transparent: true, opacity: 0.32 })
       );
       ring.rotation.x = Math.PI / 2 + i * 0.32;
       ring.rotation.y = i * 0.48;
-      group.add(ring);
+      orbitGroup.add(ring);
     }
 
+    const largeSphere = new THREE.Mesh(
+      new THREE.SphereGeometry(4.8, 42, 24),
+      new THREE.MeshBasicMaterial({ color: cyan, wireframe: true, transparent: true, opacity: 0.11 })
+    );
+    largeSphere.position.set(3.2, 0.2, -3);
+    world.add(largeSphere);
+
+    const secondSphere = new THREE.Mesh(
+      new THREE.SphereGeometry(2.6, 28, 18),
+      new THREE.MeshBasicMaterial({ color: violet, wireframe: true, transparent: true, opacity: 0.14 })
+    );
+    secondSphere.position.set(-4.5, -0.8, -2.2);
+    world.add(secondSphere);
+
+    for (let i = 0; i < (isSmallScreen ? 9 : 18); i += 1) {
+      const size = 0.22 + Math.random() * 0.34;
+      const cube = new THREE.Mesh(
+        new THREE.BoxGeometry(size, size, size),
+        new THREE.MeshBasicMaterial({ color: i % 2 ? mint : cyan, wireframe: true, transparent: true, opacity: 0.42 })
+      );
+      cube.position.set((Math.random() - 0.5) * 13, (Math.random() - 0.5) * 7, -1 - Math.random() * 8);
+      cube.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+      cube.userData.floatSpeed = 0.4 + Math.random() * 0.9;
+      cubeGroup.add(cube);
+    }
+
+    const grid = new THREE.GridHelper(28, 46, 0x00f5ff, 0x13465c);
+    grid.position.y = -3.2;
+    grid.position.z = -3;
+    grid.material.transparent = true;
+    grid.material.opacity = 0.2;
+    world.add(grid);
+
     const particleGeometry = new THREE.BufferGeometry();
-    const count = isSmallScreen ? 260 : 620;
+    const count = isSmallScreen ? 380 : 980;
     const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
     for (let i = 0; i < count * 3; i += 3) {
-      positions[i] = (Math.random() - 0.5) * 18;
-      positions[i + 1] = (Math.random() - 0.5) * 12;
-      positions[i + 2] = (Math.random() - 0.5) * 12;
+      positions[i] = (Math.random() - 0.5) * 22;
+      positions[i + 1] = (Math.random() - 0.5) * 13;
+      positions[i + 2] = (Math.random() - 0.5) * 16;
+      const color = Math.random() > 0.7 ? violet : (Math.random() > 0.5 ? blue : cyan);
+      colors[i] = color.r;
+      colors[i + 1] = color.g;
+      colors[i + 2] = color.b;
     }
     particleGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    particleGeometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
     const particles = new THREE.Points(
       particleGeometry,
-      new THREE.PointsMaterial({ color: cyan, size: 0.025, transparent: true, opacity: 0.72 })
+      new THREE.PointsMaterial({ size: 0.026, transparent: true, opacity: 0.82, vertexColors: true, blending: THREE.AdditiveBlending })
     );
     scene.add(particles);
+
+    const streamGeometry = new THREE.BufferGeometry();
+    const streamCount = isSmallScreen ? 60 : 140;
+    const streamPositions = new Float32Array(streamCount * 6);
+    for (let i = 0; i < streamCount * 6; i += 6) {
+      const x = (Math.random() - 0.5) * 18;
+      const y = (Math.random() - 0.5) * 10;
+      const z = -Math.random() * 12;
+      streamPositions[i] = x;
+      streamPositions[i + 1] = y;
+      streamPositions[i + 2] = z;
+      streamPositions[i + 3] = x + (Math.random() - 0.5) * 1.2;
+      streamPositions[i + 4] = y + 0.8 + Math.random() * 1.4;
+      streamPositions[i + 5] = z;
+    }
+    streamGeometry.setAttribute("position", new THREE.BufferAttribute(streamPositions, 3));
+    const streams = new THREE.LineSegments(
+      streamGeometry,
+      new THREE.LineBasicMaterial({ color: cyan, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending })
+    );
+    scene.add(streams);
 
     function resize() {
       camera.aspect = window.innerWidth / window.innerHeight;
@@ -336,14 +443,31 @@
     window.addEventListener("resize", resize);
 
     function animate() {
+      const time = performance.now() * 0.001;
       const mx = (state.mouseX / window.innerWidth - 0.5) * 0.55;
       const my = (state.mouseY / window.innerHeight - 0.5) * 0.55;
-      group.rotation.y += 0.004;
-      group.rotation.x += 0.002;
-      group.position.x += (mx - group.position.x) * 0.025;
-      group.position.y += (-my - group.position.y) * 0.025;
+      world.rotation.y += 0.0018;
+      core.rotation.y += 0.009;
+      core.rotation.x += 0.004;
+      coreWire.rotation.y -= 0.006;
+      orbitGroup.rotation.z += 0.003;
+      orbitGroup.rotation.x = Math.sin(time * 0.55) * 0.18;
+      largeSphere.rotation.y -= 0.0018;
+      secondSphere.rotation.x += 0.002;
+      cubeGroup.children.forEach((cube, index) => {
+        cube.rotation.x += 0.004 + index * 0.0001;
+        cube.rotation.y += 0.006;
+        cube.position.y += Math.sin(time * cube.userData.floatSpeed + index) * 0.0018;
+      });
+      world.position.x += (mx - world.position.x) * 0.025;
+      world.position.y += (-my - world.position.y) * 0.025;
+      camera.position.x += (mx * 1.2 - camera.position.x) * 0.018;
+      camera.position.y += (-my * 0.75 + 1.1 - camera.position.y) * 0.018;
+      camera.lookAt(0, 0, 0);
       particles.rotation.y -= 0.0009;
       particles.rotation.x += 0.0005;
+      streams.rotation.y += 0.0015;
+      grid.position.z = -3 + (time % 1) * 0.08;
       renderer.render(scene, camera);
       requestAnimationFrame(animate);
     }
@@ -354,11 +478,19 @@
     const ctx = canvas.getContext("2d");
     let width = 0;
     let height = 0;
-    const points = Array.from({ length: isSmallScreen ? 50 : 110 }, () => ({
+    const points = Array.from({ length: isSmallScreen ? 90 : 210 }, () => ({
       x: Math.random(),
       y: Math.random(),
       z: Math.random(),
       speed: 0.001 + Math.random() * 0.002
+    }));
+    const cubes = Array.from({ length: isSmallScreen ? 9 : 18 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      z: Math.random(),
+      s: 12 + Math.random() * 22,
+      r: Math.random() * Math.PI,
+      speed: 0.004 + Math.random() * 0.01
     }));
 
     function resize() {
@@ -383,6 +515,12 @@
         ctx.ellipse(0, 0, radius + r * 34, (radius + r * 34) * 0.34, time + r * 0.5, 0, Math.PI * 2);
         ctx.stroke();
       }
+      ctx.shadowColor = "rgba(0,245,255,0.75)";
+      ctx.shadowBlur = 32 * window.devicePixelRatio;
+      ctx.fillStyle = "rgba(0,245,255,0.16)";
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 0.28, 0, Math.PI * 2);
+      ctx.fill();
       ctx.beginPath();
       for (let a = 0; a < Math.PI * 2; a += 0.18) {
         const rr = radius * (0.76 + Math.sin(a * 5 + time * 2) * 0.04);
@@ -394,6 +532,25 @@
       ctx.stroke();
       ctx.restore();
 
+      ctx.save();
+      ctx.translate(width / 2, height * 0.88);
+      ctx.strokeStyle = "rgba(0,245,255,0.16)";
+      ctx.lineWidth = window.devicePixelRatio;
+      for (let i = -18; i <= 18; i += 1) {
+        ctx.beginPath();
+        ctx.moveTo(i * 70 * window.devicePixelRatio, 0);
+        ctx.lineTo(i * 180 * window.devicePixelRatio, -height * 0.5);
+        ctx.stroke();
+      }
+      for (let i = 0; i < 15; i += 1) {
+        const y = -i * i * 5 * window.devicePixelRatio - (time * 40) % 60;
+        ctx.beginPath();
+        ctx.moveTo(-width, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+
       points.forEach((point) => {
         point.y += point.speed;
         if (point.y > 1) point.y = 0;
@@ -401,6 +558,20 @@
         const y = point.y * height;
         ctx.fillStyle = `rgba(0,245,255,${0.2 + point.z * 0.55})`;
         ctx.fillRect(x, y, 2, 2);
+      });
+      cubes.forEach((cube) => {
+        cube.r += cube.speed;
+        const x = cube.x * width + (state.mouseX - window.innerWidth / 2) * 0.035;
+        const y = cube.y * height;
+        const s = cube.s * window.devicePixelRatio * (0.5 + cube.z);
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(cube.r);
+        ctx.strokeStyle = "rgba(0,245,255,0.35)";
+        ctx.shadowColor = "rgba(0,245,255,0.55)";
+        ctx.shadowBlur = 16 * window.devicePixelRatio;
+        ctx.strokeRect(-s / 2, -s / 2, s, s);
+        ctx.restore();
       });
       requestAnimationFrame(draw);
     }
@@ -432,6 +603,7 @@
     setupTestimonials();
     setupForm();
     setupParticlesFallback();
+    setupMatrixRain();
     setupHero3D();
     setupGsapEnhancements();
   });
